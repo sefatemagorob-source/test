@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    
+    <!-- THIS makes it mobile friendly -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>For My Favorite Person</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to bottom right, pink, hotpink);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+            color: white;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 30px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 400px;
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            font-size: 24px;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 15px 25px;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: white;
+            color: hotpink;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background-color: lightpink;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>Hello handsome 😌</h1>
+        <p>I made this website and it works perfectly on your phone.</p>
+        <button onclick="showMessage()">Click Me</button>
+    </div>
+
+    <script>
+        function showMessage() {
+            alert("You are officially dating a certified web genius 💅✨");
+        }
+    </script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Mongezi 💕</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ff6ec4, #ff1493);
+    text-align: center;
+    color: white;
+    overflow: hidden;
+}
+
+.container {
+    padding: 20px;
+    margin-top: 40px;
+}
+
+h1 {
+    font-size: 22px;
+}
+
+.question {
+    margin-top: 30px;
+    display: none;
+}
+
+button {
+    padding: 12px 25px;
+    margin: 10px;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.yes {
+    background-color: white;
+    color: hotpink;
+}
+
+.no {
+    background-color: black;
+    color: white;
+    position: relative;
+}
+
+.hearts {
+    position: fixed;
+    top: -10px;
+    font-size: 20px;
+    animation: float 5s linear infinite;
+}
+
+@keyframes float {
+    0% {transform: translateY(0);}
+    100% {transform: translateY(100vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>💕 Hello Mongezi 💕<br>
+    I (your lovely girlfriend 💅) created this for you 😌😊</h1>
+
+    <div id="quiz">
+
+        <div class="question" id="q1">
+            <p>Did you know I am sooo smart that I can code a whole website from scratch? 😏💻</p>
+            <button class="yes" onclick="nextQuestion(2)">Yes 💕</button>
+            <button class="no" onclick="wrongAnswer(this)">No 😒</button>
+        </div>
+
+        <div class="question" id="q2">
+            <p>This is me testing my skills so on a scale of 1-10 I am a 10 neh? 😌✨</p>
+            <button class="yes" onclick="nextQuestion(3)">Yes obviously 😍</button>
+            <button class="no" onclick="wrongAnswer(this)">No 🤨</button>
+        </div>
+
+        <div class="question" id="q3">
+            <p>Do you love me? 🥺❤️</p>
+            <button class="yes" onclick="nextQuestion(4)">Yes forever 💖</button>
+            <button class="no" onclick="wrongAnswer(this)">No 😭</button>
+        </div>
+
+        <div class="question" id="q4">
+            <p>Would you love another website surprise since I'm such a smarty pant and there's nothing I cannot do? 😌💅</p>
+            <button class="yes" onclick="finish()">YESSSS 😍💘</button>
+            <button class="no" onclick="wrongAnswer(this)">No 😵</button>
+        </div>
+
+    </div>
+
+    <h2 id="response"></h2>
+
+</div>
+
+<script>
+
+let current = 1;
+document.getElementById("q1").style.display = "block";
+
+function nextQuestion(num) {
+    document.getElementById("q" + current).style.display = "none";
+    document.getElementById("q" + num).style.display = "block";
+    current = num;
+}
+
+function wrongAnswer(button) {
+    document.getElementById("response").innerHTML =
+    "🚨 INCORRECT 🚨<br>That answer has broken my heart 💔😭Your big head<br>System malfunction detected 🤖💥<br>Please try again and choose wisely 😌💅";
+
+    // Make the NO button fly away
+    button.style.position = "absolute";
+    button.style.top = Math.random() * window.innerHeight + "px";
+    button.style.left = Math.random() * window.innerWidth + "px";
+}
+
+function finish() {
+    document.getElementById("quiz").innerHTML =
+    "<h2>💕 You have passed the Boyfriend Test 💕<br>You are officially dating the smartest girl alive 😌👑💖</h2>";
+}
+
+// Floating hearts generator
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("hearts");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 5000);
+}
+
+setInterval(createHeart, 300);
+
+</script>
+
+</body>
+</html>
